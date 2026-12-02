@@ -13,7 +13,7 @@
 .ki-alert[data-tone="success"] .ki-alert__icon { color: var(--color-success); }
 .ki-alert[data-tone="warn"] .ki-alert__icon { color: var(--color-warn); }
 .ki-alert[data-tone="error"] .ki-alert__icon { color: var(--color-error); }
-.ki-alert__body { flex: 1; min-width: 0; display: grid; gap: var(--space-1); }
+.ki-alert__body { flex: 1; min-width: 0; display: grid; gap: var(--space-1); overflow-wrap: anywhere; }
 .ki-alert__title { margin: 0; font-weight: var(--font-weight-strong); }
 .ki-alert__text { margin: 0; }
 .ki-alert__action { flex: none; align-self: center; }

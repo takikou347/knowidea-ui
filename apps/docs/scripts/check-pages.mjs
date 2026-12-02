@@ -616,6 +616,20 @@ await kb("FeaturedList(820px は 2 列で左が大きな 1 つ、display は大�
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "390px で横にはみ出す");
 }, { width: 820, height: 1180 });
 
+await kb("長い文字(区切りの無い URL を知らせ、警告、ダイアログ、シート、空の文に入れても、箱の中で折り返す)", "components/alert.html", async (page) => {
+  const long = `https://example.com/${"a1b2c3d4e5".repeat(12)}`;
+  const over = await page.evaluate((text) => {
+    const box = document.createElement("div");
+    box.style.width = "320px";
+    document.body.append(box);
+    const classes = ["ki-toast__title", "ki-toast__description", "ki-alert__body", "ki-dialog__title", "ki-dialog__description", "ki-sheet__title", "ki-sheet__description", "ki-empty__title", "ki-empty__text"];
+    const out = classes.filter((c) => { const el = document.createElement("p"); el.className = c; el.textContent = text; box.append(el); return el.scrollWidth > el.clientWidth + 1; });
+    box.remove();
+    return out;
+  }, long);
+  assert(over.length === 0, `折り返さずにはみ出す: ${over.join(", ")}`);
+}, { width: 390, height: 844 });
+
 await kb("Display(見出しの書体、390px で 40px 以上、ページの題は display-2)", "components/display.html", async (page) => {
   await page.evaluate(() => document.fonts.ready);
   const d = await page.locator(".demo .ki-display").first().evaluate((el) => ({ size: parseFloat(getComputedStyle(el).fontSize), family: getComputedStyle(el).fontFamily, weight: getComputedStyle(el).fontWeight }));

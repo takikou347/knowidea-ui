@@ -18,8 +18,8 @@
 .ki-toast[data-type="warn"] .ki-toast__icon { color: var(--color-warn); }
 .ki-toast[data-type="error"] .ki-toast__icon { color: var(--color-error); }
 .ki-toast__content { flex: 1; min-width: 0; display: grid; gap: var(--space-1); padding: var(--space-3) 0; }
-.ki-toast__title { margin: 0; font-size: var(--font-size-3); font-weight: var(--font-weight-strong); line-height: var(--font-line-height-3); }
-.ki-toast__description { margin: 0; font-size: var(--font-size-2); line-height: var(--font-line-height-2); color: var(--color-text-muted); }
+.ki-toast__title { margin: 0; font-size: var(--font-size-3); font-weight: var(--font-weight-strong); line-height: var(--font-line-height-3); overflow-wrap: anywhere; }
+.ki-toast__description { margin: 0; font-size: var(--font-size-2); line-height: var(--font-line-height-2); color: var(--color-text-muted); overflow-wrap: anywhere; }
 .ki-toast__close { flex: none; }
 
 /* React の Toast は重ねて積む。前の 1 枚だけを見せ、後ろは少しずつ小さくのぞかせる。

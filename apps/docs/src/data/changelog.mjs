@@ -2,6 +2,18 @@
 // rows の各行は [パッケージか Docs, 内容]。使う人にとっての変更を短く書く。
 export const releases = [
   {
+    version: "0.18.1",
+    date: "2026-12-02",
+    summary: "知らせ、警告、ダイアログ、シート、空の文に区切りの無い長い文字 (URL など) が入っても、箱の中で折り返すようにした。",
+    rows: [
+      ["knowidea-ui", "変更なし(版をそろえた)。"],
+      ["knowidea-css", "Toast の題と説明、Alert の本文、Dialog と Sheet の題と説明、EmptyState の題と文に overflow-wrap: anywhere を足した。"],
+      ["knowidea-tokens", "変更なし(版をそろえた)。"],
+      ["knowidea-icons", "変更なし(版をそろえた)。"],
+      ["Docs", "check-pages に、長い文字が箱からはみ出さない事の確かめを足した。"],
+    ],
+  },
+  {
     version: "0.18.0",
     date: "2026-11-23",
     summary: "時刻を選ぶ TimePicker を足し、Card に見出しを 1 段大きくする titleSize と操作を右下に寄せる actionsAlign を足した。設定の画面の項目を組める。既定の形は今までと同じ。",

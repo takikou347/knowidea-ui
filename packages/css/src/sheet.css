@@ -33,8 +33,8 @@
 /* 引く所の印。線ではなく、触れる所の目印。押す物ではない */
 .ki-sheet__handle { flex: none; align-self: center; width: var(--space-6); height: var(--space-1); border-radius: var(--radius-1); background: var(--color-line-strong); }
 .ki-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--size-hit); margin-right: calc(-1 * var(--space-2)); }
-.ki-sheet__title { margin: 0; font-size: var(--font-size-4); line-height: var(--font-line-height-4); font-weight: var(--font-weight-strong); }
-.ki-sheet__description { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-3); line-height: var(--font-line-height-3); }
+.ki-sheet__title { margin: 0; font-size: var(--font-size-4); line-height: var(--font-line-height-4); font-weight: var(--font-weight-strong); overflow-wrap: anywhere; }
+.ki-sheet__description { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-3); line-height: var(--font-line-height-3); overflow-wrap: anywhere; }
 .ki-sheet__body { display: grid; gap: var(--space-3); }
 .ki-sheet__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-2); }
 .ki-sheet__loading { display: grid; }
